@@ -1,5 +1,6 @@
 // Data proporcionada
 const data = [
+  //Armas de fogo
   { Item: "HK", Preço: 50000 },
   { Item: "Escudo", Preço: 22000 },
   { Item: "Escudo mod", Preço: 50000 },
@@ -11,21 +12,31 @@ const data = [
   { Item: "Espingarda mod", Preço: 23000 },
   { Item: "Revólver", Preço: 6225 },
   { Item: "Revólver mod", Preço: 7950 },
-  { Item: "Alabarda", Preço: 10000 },
-  { Item: "Balestra", Preço: 1200 },
-  { Item: "Racha Cuca", Preço: 3250 },
+
+  // Sets
   { Item: "Capacete Abatedor", Preço: 2500 },
+  { Item: "Jaqueta Abatedor", Preço: 2500 },
+  { Item: "Calca Abatedor", Preço: 2500 },
   { Item: "Bota Abatedor", Preço: 2500 },
-  { Item: "Salitre", Preço: 7400 },
-  { Item: "Iodo", Preço: 2000 },
-  { Item: "Borrachão", Preço: 5000 },
-  { Item: "Ácido", Preço: 5000 },
+  { Item: "Capacete Combate", Preço: 9100 },
+  { Item: "Jaqueta Combate", Preço: 8500 },
+  { Item: "Calca Combate", Preço: 8500 },
+  { Item: "Bota Combate", Preço: 8500 },
+
+  // Armas  Branca
+  { Item: "Alabarda", Preço: 10000 },
+  { Item: "Machado de Batalha", Preço: 7500 },
+  { Item: "Balestra", Preço: 1200 },
+  { Item: "Balestra de Caça", Preço: 9300 },
+  { Item: "katana", Preço: 3700 },
+  { Item: "Macuahuitl", Preço: 3700 },
+  { Item: "Racha Cuca", Preço: 3250 },
+
+  // Objetos
+  { Item: "Fita Adesiva", Preço: 25 },
+  { Item: "Boracha Basica", Preço: 25 },
+  { Item: "Cola Adesiva", Preço: 25 },
   { Item: "Plástico", Preço: 1500 },
-  { Item: "Coronha", Preço: 790 },
-  { Item: "Vidro", Preço: 750 },
-  { Item: "Filtro", Preço: 750 },
-  { Item: "Barra Alumínio", Preço: 750 },
-  { Item: "Fio Alumínio", Preço: 750 },
   { Item: "Parafuso", Preço: 500 },
   { Item: "USB", Preço: 3000 },
   { Item: "Chave Inglesa", Preço: 2000 },
@@ -36,15 +47,43 @@ const data = [
   { Item: "Lanterna", Preço: 500 },
   { Item: "Câmera", Preço: 500 },
   { Item: "Celular", Preço: 500 },
-  { Item: "Placa Alumínio", Preço: 500 },
+  { Item: "Filtro", Preço: 750 },
+  { Item: "Sucata", Preço: 750 },
+
+  // Itens básicos
+  { Item: "Corda", Preço: 10 },
+  { Item: "Fibra", Preço: 10 },
+
+  // Matérias-primas
+  { Item: "Tora Pinho", Preço: 26 },
+  { Item: "Minerio Ferro", Preço: 26 },
+  { Item: "Tora Carvalho", Preço: 172 },
+  { Item: "Fibra", Preço: 10 },
+  { Item: "Corda", Preço: 10 },
+
+  // Fabricados baixo recurso
   { Item: "Barra de ferro", Preço: 57 },
   { Item: "Prego", Preço: 78 },
+
+  // Fabricados meio recurso
+  { Item: "Vidro", Preço: 750 },
+  { Item: "Barra Alumínio", Preço: 750 },
+  { Item: "Fio Alumínio", Preço: 750 },
+  { Item: "Coronha", Preço: 790 },
+  { Item: "Placa Alumínio", Preço: 500 },
+
+  // Fabricados alto recurso
+  { Item: "Borrachão", Preço: 5000 },
+  { Item: "Ácido", Preço: 5000 },
+  { Item: "Salitre", Preço: 7400 },
+  { Item: "Iodo", Preço: 2000 },
+
+  // Consumiveis
   { Item: "Carne assada", Preço: 30 },
   { Item: "Comida", Preço: 30 },
   { Item: "Carne crua", Preço: 28 },
   { Item: "Atadura", Preço: 42 },
   { Item: "Atadura Azul", Preço: 250 },
-  { Item: "Sucata", Preço: 750 },
   { Item: "MRE", Preço: 714 },
   { Item: "Antibiótico", Preço: 430 },
 ];
@@ -73,7 +112,6 @@ function populateSelects() {
   });
 }
 
-// Añadir un nuevo item a la lista
 function addItem(containerId) {
   const container = document.getElementById(containerId);
   const newItemDiv = document.createElement("div");
@@ -83,10 +121,21 @@ function addItem(containerId) {
         <input type="number" class="quantity-input" value="${
           containerId === "input-items-container" ? "1" : "0"
         }" min="0">
-        <button class="remove-btn">Quitar</button>
+        <button class="remove-btn">Eliminar</button>
     `;
   container.appendChild(newItemDiv);
-  populateSelects();
+
+  // Llenar solo el select recién creado
+  const select = newItemDiv.querySelector(".item-select");
+  const sortedData = data.slice().sort((a, b) => a.Item.localeCompare(b.Item));
+  const optionsHtml = sortedData
+    .map(
+      (item) => `<option value="${normalize(item.Item)}">${item.Item}</option>`
+    )
+    .join("");
+  select.innerHTML = optionsHtml;
+
+  // Botón para quitar
   newItemDiv.querySelector(".remove-btn").addEventListener("click", () => {
     newItemDiv.remove();
   });

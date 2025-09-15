@@ -3,11 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Calculador de Trueques</title>
+    <title>Calculador de Trocas</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <h1>Calculador de Trueques</h1>
+    <h1>Calculador de Trocas</h1>
 
     <div class="container">
       <div class="panel">
@@ -16,26 +16,26 @@
           <div class="item-input">
             <select class="item-select"></select>
             <input type="number" class="quantity-input" value="1" min="1" />
-            <button class="remove-btn">Quitar</button>
+            <button class="remove-btn">Eliminar</button>
           </div>
         </div>
-        <button onclick="addItem('input-items-container')">Añadir Item</button>
+        <button onclick="addItem('input-items-container')">Add Item</button>
       </div>
 
       <div class="panel">
-        <h2>Items a Recibir</h2>
+        <h2>Items a Receber</h2>
         <div id="output-items-container">
           <div class="item-input">
             <select class="item-select"></select>
             <input type="number" class="quantity-input" value="0" min="0" />
-            <button class="remove-btn">Quitar</button>
+            <button class="remove-btn">Eliminar</button>
           </div>
         </div>
-        <button onclick="addItem('output-items-container')">Añadir Item</button>
+        <button onclick="addItem('output-items-container')">Add Item</button>
       </div>
     </div>
 
-    <button id="calculate-btn">Calcular Trueque</button>
+    <button id="calculate-btn">Calcular Troca</button>
 
     <div id="results-panel" class="panel">
       <h2>Resultados</h2>
